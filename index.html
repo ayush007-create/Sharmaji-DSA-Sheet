@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharma Ji Ki Sheet — A Curated Path to Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg-elev: #15151a;
+    --bg-card: #1a1a20;
+    --border: #26262e;
+    --border-bright: #3a3a46;
+    --text: #e8e6e1;
+    --text-dim: #8b8a85;
+    --text-muted: #5a5957;
+    --accent: #ff5b3a;
+    --accent-soft: #ff5b3a22;
+    --green: #7fc97f;
+    --yellow: #f1c453;
+    --red: #e87461;
+    --violet: #a78bfa;
+    --blue: #60a5fa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(255, 91, 58, 0.08), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(167, 139, 250, 0.05), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 60px 0 48px;
+  }
+  .meta-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .meta-line .dot {
+    display: inline-block; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%; margin-right: 8px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--accent); font-style: italic; font-weight: 400; }
+
+  .tagline {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--text-dim);
+    max-width: 720px;
+    line-height: 1.5;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .sources {
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .sources span {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    color: var(--text-dim);
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  /* PROGRESS */
+  .progress-section {
+    margin-top: 40px;
+    padding: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .progress-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .progress-value {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .progress-value .dim { color: var(--text-muted); font-weight: 400; }
+  .progress-bar {
+    height: 4px; background: var(--bg-elev);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    width: 0%; transition: width 0.4s ease;
+  }
+  .difficulty-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 20px;
+  }
+  .stat {
+    padding: 14px; background: var(--bg-elev);
+    border-left: 2px solid var(--border-bright);
+  }
+  .stat.easy { border-left-color: var(--green); }
+  .stat.medium { border-left-color: var(--yellow); }
+  .stat.hard { border-left-color: var(--red); }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .stat-value {
+    font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin: 32px 0 16px;
+    padding: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .search {
+    flex: 1; min-width: 240px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search:focus { border-color: var(--accent); }
+  .search::placeholder { color: var(--text-muted); }
+
+  .filter-btn {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--border-bright); }
+  .filter-btn.active {
+    background: var(--accent); border-color: var(--accent); color: #0d0d0f; font-weight: 700;
+  }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .reset-btn:hover { color: var(--red); border-color: var(--red); }
+
+  .global-actions {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .action-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
+  .action-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* TOPIC LIST (collapsible cards) */
+  .topics-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .topic-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-card.open { border-color: var(--border-bright); }
+  .topic-card.hidden { display: none; }
+
+  .topic-header {
+    display: grid;
+    grid-template-columns: 50px 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .topic-header:hover { background: var(--bg-elev); }
+
+  .topic-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .topic-title-block {
+    display: flex; flex-direction: column;
+  }
+  .topic-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .topic-subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .topic-progress-block {
+    display: flex; flex-direction: column; align-items: flex-end;
+    min-width: 100px;
+  }
+  .topic-progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 700;
+  }
+  .topic-progress-text .dim { color: var(--text-muted); font-weight: 400; }
+  .topic-mini-bar {
+    width: 80px;
+    height: 3px;
+    background: var(--bg-elev);
+    border-radius: 1.5px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .topic-mini-fill {
+    height: 100%; background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .topic-toggle {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim);
+    transition: transform 0.25s ease, color 0.15s;
+    font-size: 14px;
+  }
+  .topic-card.open .topic-toggle {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  /* TOPIC BODY (the dropdown content) */
+  .topic-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .topic-card.open .topic-body { max-height: 50000px; }
+
+  .topic-body-inner {
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .topic-desc {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    margin: 18px 0 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 760px;
+  }
+
+  .patterns-callout {
+    background: var(--bg-elev);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .patterns-callout strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .patterns-callout code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--bg);
+    padding: 3px 8px;
+    border-radius: 2px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+  }
+
+  /* QUESTION TABLE */
+  .questions {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .question {
+    display: grid;
+    grid-template-columns: 36px 1fr 100px 60px;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    gap: 14px;
+    background: var(--bg);
+  }
+  .question:last-child { border-bottom: none; }
+  .question:hover { background: var(--bg-elev); }
+  .question.done { opacity: 0.42; }
+  .question.done .q-title { text-decoration: line-through; }
+
+  .checkbox {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border-bright);
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    background: transparent;
+    flex-shrink: 0;
+  }
+  .checkbox:hover { border-color: var(--accent); }
+  .checkbox.checked { background: var(--accent); border-color: var(--accent); }
+  .checkbox.checked::after {
+    content: '✓'; color: #0d0d0f;
+    font-size: 12px; font-weight: 900;
+  }
+
+  .q-title-block {
+    min-width: 0;
+  }
+  .q-title {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .q-pattern {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .q-difficulty {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 7px;
+    border-radius: 2px;
+    text-align: center;
+    border: 1px solid;
+    width: fit-content;
+    font-weight: 700;
+  }
+  .q-difficulty.easy { color: var(--green); border-color: var(--green); }
+  .q-difficulty.medium { color: var(--yellow); border-color: var(--yellow); }
+  .q-difficulty.hard { color: var(--red); border-color: var(--red); }
+
+  .q-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-align: right;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .q-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 96px;
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  footer p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+  footer .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  /* BACK TO TOP */
+  .back-top {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--accent); color: #0d0d0f;
+    border: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px; font-weight: 900;
+    box-shadow: 0 4px 20px rgba(255, 91, 58, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.15s;
+    z-index: 100;
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto; }
+  .back-top:hover { transform: translateY(-2px); }
+
+  /* MOBILE */
+  @media (max-width: 720px) {
+    .container { padding: 0 20px; }
+    h1 { font-size: 48px; }
+    .topic-header {
+      grid-template-columns: 40px 1fr auto;
+      gap: 12px;
+    }
+    .topic-progress-block { display: none; }
+    .topic-toggle { display: flex; }
+    .question {
+      grid-template-columns: 28px 1fr auto;
+      gap: 10px;
+      padding: 12px;
+    }
+    .q-difficulty { display: none; }
+    .difficulty-stats { grid-template-columns: 1fr; }
+    .topic-title { font-size: 18px; }
+    .topic-subtitle { display: none; }
+  }
+
+  .topic-card { animation: fadeUp 0.5s ease forwards; opacity: 0; }
+  @keyframes fadeUp { to { opacity: 1; } }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="meta-line">
+      <span><span class="dot"></span>HANDPICKED FROM 5 SHEETS · v2.0</span>
+      <span id="date-stamp"></span>
+    </div>
+    <h1>Sharma Ji <span class="accent">Ki Sheet.</span></h1>
+    <p class="tagline">A pattern-first curriculum, distilled. The essentials from NeetCode 150, Striver A2Z, Striver SDE, Blind 75, and Love Babbar 450 — combined and reordered into one path.</p>
+    <div class="sources">
+      Sources <span>NeetCode 150 / 250</span><span>Striver A2Z</span><span>Striver SDE 191</span><span>Blind 75</span><span>Love Babbar 450</span>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-row">
+        <span class="progress-label">Total Progress</span>
+        <span class="progress-value"><span id="solved-count">0</span><span class="dim"> / <span id="total-count">0</span></span></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="difficulty-stats">
+        <div class="stat easy">
+          <div class="stat-label">Easy</div>
+          <div class="stat-value"><span id="easy-done">0</span><span style="color:var(--text-muted);font-weight:400;">/<span id="easy-total">0</span></span></div>
+        </div>
+        <div class="stat medium">
+          <div class="stat-label">Medium</div>
+          <div class="stat-value"><span id="medium-done">0</span><span style="color:var(--text-muted);font-weight:400;">/<span id="medium-total">0</span></span></div>
+        </div>
+        <div class="stat hard">
+          <div class="stat-label">Hard</div>
+          <div class="stat-value"><span id="hard-done">0</span><span style="color:var(--text-muted);font-weight:400;">/<span id="hard-total">0</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="text" class="search" id="search" placeholder="Search problems, patterns, or topics..." />
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="easy">Easy</button>
+      <button class="filter-btn" data-filter="medium">Medium</button>
+      <button class="filter-btn" data-filter="hard">Hard</button>
+      <button class="filter-btn" data-filter="todo">Unsolved</button>
+      <button class="filter-btn" data-filter="done">Solved</button>
+      <button class="reset-btn" id="reset-btn">Reset Progress</button>
+    </div>
+    <div class="global-actions">
+      <button class="action-btn" id="expand-all">Expand All</button>
+      <button class="action-btn" id="collapse-all">Collapse All</button>
+    </div>
+  </header>
+
+  <main class="topics-grid" id="topics-container"></main>
+
+  <div class="no-results" id="no-results" style="display:none;">No questions match your search or filter.</div>
+
+  <footer>
+    <p>"Patterns are the alphabet. Problems are the sentences."</p>
+    <div class="meta">Built for the long game · Progress saved locally · Click any topic to expand</div>
+  </footer>
+
+</div>
+
+<button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
+<script>
+// ============================================================
+// THE COMBINED DSA SHEET — distilled from 5 popular sheets
+// ~250 problems across 22 topics, ordered by learning curve
+// ============================================================
+const TOPICS = [
+  {
+    name: "Arrays & Hashing",
+    subtitle: "The foundation. Master before all else.",
+    desc: "Hash maps, frequency counting, prefix sums, and clever indexing. Every other topic builds on these reflexes.",
+    patterns: ["Frequency Map", "Prefix Sum", "Hash Set", "Index as Hash", "Kadane's Idea"],
+    questions: [
+      { name: "Two Sum", diff: "easy", pattern: "Hash Map", url: "https://leetcode.com/problems/two-sum/" },
+      { name: "Contains Duplicate", diff: "easy", pattern: "Hash Set", url: "https://leetcode.com/problems/contains-duplicate/" },
+      { name: "Valid Anagram", diff: "easy", pattern: "Frequency Count", url: "https://leetcode.com/problems/valid-anagram/" },
+      { name: "Move Zeroes", diff: "easy", pattern: "Two Pointer In-place", url: "https://leetcode.com/problems/move-zeroes/" },
+      { name: "Majority Element", diff: "easy", pattern: "Boyer-Moore Voting", url: "https://leetcode.com/problems/majority-element/" },
+      { name: "Best Time to Buy and Sell Stock", diff: "easy", pattern: "Min So Far", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" },
+      { name: "Maximum Subarray", diff: "medium", pattern: "Kadane's Algorithm", url: "https://leetcode.com/problems/maximum-subarray/" },
+      { name: "Group Anagrams", diff: "medium", pattern: "Hash Map + Sort Key", url: "https://leetcode.com/problems/group-anagrams/" },
+      { name: "Top K Frequent Elements", diff: "medium", pattern: "Bucket Sort / Heap", url: "https://leetcode.com/problems/top-k-frequent-elements/" },
+      { name: "Product of Array Except Self", diff: "medium", pattern: "Prefix + Suffix", url: "https://leetcode.com/problems/product-of-array-except-self/" },
+      { name: "Subarray Sum Equals K", diff: "medium", pattern: "Prefix Sum + Hash", url: "https://leetcode.com/problems/subarray-sum-equals-k/" },
+      { name: "Longest Consecutive Sequence", diff: "medium", pattern: "Hash Set", url: "https://leetcode.com/problems/longest-consecutive-sequence/" },
+      { name: "Encode and Decode Strings", diff: "medium", pattern: "Length Prefix Encoding", url: "https://leetcode.com/problems/encode-and-decode-strings/" },
+      { name: "Valid Sudoku", diff: "medium", pattern: "Set per Row/Col/Box", url: "https://leetcode.com/problems/valid-sudoku/" },
+      { name: "Sort Colors", diff: "medium", pattern: "Dutch National Flag", url: "https://leetcode.com/problems/sort-colors/" },
+      { name: "Next Permutation", diff: "medium", pattern: "Find Pivot + Reverse", url: "https://leetcode.com/problems/next-permutation/" },
+      { name: "Find the Duplicate Number", diff: "medium", pattern: "Floyd's on Array", url: "https://leetcode.com/problems/find-the-duplicate-number/" },
+      { name: "First Missing Positive", diff: "hard", pattern: "Index as Hash", url: "https://leetcode.com/problems/first-missing-positive/" },
+      { name: "Trapping Rain Water", diff: "hard", pattern: "Two Pointer + Max", url: "https://leetcode.com/problems/trapping-rain-water/" },
+    ]
+  },
+  {
+    name: "Strings",
+    subtitle: "Manipulation, parsing, palindromes, encoding.",
+    desc: "Distinct from arrays: pointer math, ASCII tricks, and substring algorithms. Many interviews open with a string warm-up.",
+    patterns: ["Two Pointer", "Frequency Map", "Expand Around Center", "Stack-based Parse", "ASCII Math"],
+    questions: [
+      { name: "Valid Palindrome", diff: "easy", pattern: "Two Pointer", url: "https://leetcode.com/problems/valid-palindrome/" },
+      { name: "Reverse String", diff: "easy", pattern: "Two Pointer", url: "https://leetcode.com/problems/reverse-string/" },
+      { name: "Reverse Words in a String", diff: "medium", pattern: "Split + Reverse", url: "https://leetcode.com/problems/reverse-words-in-a-string/" },
+      { name: "Longest Common Prefix", diff: "easy", pattern: "Vertical Scan", url: "https://leetcode.com/problems/longest-common-prefix/" },
+      { name: "Implement strStr() / Find Index", diff: "easy", pattern: "Substring Match / KMP", url: "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/" },
+      { name: "Roman to Integer", diff: "easy", pattern: "Lookup + Subtract Rule", url: "https://leetcode.com/problems/roman-to-integer/" },
+      { name: "Integer to Roman", diff: "medium", pattern: "Greedy Mapping", url: "https://leetcode.com/problems/integer-to-roman/" },
+      { name: "String to Integer (atoi)", diff: "medium", pattern: "Edge Case Parsing", url: "https://leetcode.com/problems/string-to-integer-atoi/" },
+      { name: "Longest Palindromic Substring", diff: "medium", pattern: "Expand Around Center", url: "https://leetcode.com/problems/longest-palindromic-substring/" },
+      { name: "Palindromic Substrings", diff: "medium", pattern: "Expand Around Center", url: "https://leetcode.com/problems/palindromic-substrings/" },
+      { name: "Zigzag Conversion", diff: "medium", pattern: "Row Simulation", url: "https://leetcode.com/problems/zigzag-conversion/" },
+      { name: "Repeated DNA Sequences", diff: "medium", pattern: "Sliding Window + Set", url: "https://leetcode.com/problems/repeated-dna-sequences/" },
+      { name: "Multiply Strings", diff: "medium", pattern: "Digit-by-Digit", url: "https://leetcode.com/problems/multiply-strings/" },
+    ]
+  },
+  {
+    name: "Two Pointers",
+    subtitle: "O(n²) → O(n) when input is sorted or symmetric.",
+    desc: "Two indices, one array. The trick is knowing when to converge, when to chase, and when to skip.",
+    patterns: ["Opposite Ends", "Same Direction", "Fast & Slow", "Sorted Array Search"],
+    questions: [
+      { name: "Two Sum II — Sorted", diff: "medium", pattern: "Opposite Ends", url: "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" },
+      { name: "3Sum", diff: "medium", pattern: "Sort + Two Pointer", url: "https://leetcode.com/problems/3sum/" },
+      { name: "3Sum Closest", diff: "medium", pattern: "Sort + Two Pointer", url: "https://leetcode.com/problems/3sum-closest/" },
+      { name: "4Sum", diff: "medium", pattern: "Sort + Nested Two Pointer", url: "https://leetcode.com/problems/4sum/" },
+      { name: "Container With Most Water", diff: "medium", pattern: "Greedy Two Pointer", url: "https://leetcode.com/problems/container-with-most-water/" },
+      { name: "Remove Duplicates from Sorted Array", diff: "easy", pattern: "Same Direction", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/" },
+      { name: "Merge Sorted Array", diff: "easy", pattern: "Reverse Two Pointer", url: "https://leetcode.com/problems/merge-sorted-array/" },
+      { name: "Squares of a Sorted Array", diff: "easy", pattern: "Opposite Ends", url: "https://leetcode.com/problems/squares-of-a-sorted-array/" },
+      { name: "Boats to Save People", diff: "medium", pattern: "Sort + Two Pointer", url: "https://leetcode.com/problems/boats-to-save-people/" },
+    ]
+  },
+  {
+    name: "Sliding Window",
+    subtitle: "Subarrays and substrings with constraints.",
+    desc: "A window that grows and shrinks across the input. Use it whenever you see 'longest/shortest' or 'at most K' on a contiguous range.",
+    patterns: ["Fixed Window", "Variable Window", "At Most K", "Frequency Match"],
+    questions: [
+      { name: "Maximum Average Subarray I", diff: "easy", pattern: "Fixed Window", url: "https://leetcode.com/problems/maximum-average-subarray-i/" },
+      { name: "Longest Substring Without Repeating Characters", diff: "medium", pattern: "Variable Window + Set", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/" },
+      { name: "Longest Repeating Character Replacement", diff: "medium", pattern: "Window + Max Freq", url: "https://leetcode.com/problems/longest-repeating-character-replacement/" },
+      { name: "Permutation in String", diff: "medium", pattern: "Fixed Window + Freq", url: "https://leetcode.com/problems/permutation-in-string/" },
+      { name: "Find All Anagrams in a String", diff: "medium", pattern: "Fixed Window + Freq", url: "https://leetcode.com/problems/find-all-anagrams-in-a-string/" },
+      { name: "Fruit Into Baskets", diff: "medium", pattern: "At Most K Distinct", url: "https://leetcode.com/problems/fruit-into-baskets/" },
+      { name: "Longest Subarray of 1's After Deleting One Element", diff: "medium", pattern: "At Most K Zeros", url: "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/" },
+      { name: "Subarrays with K Different Integers", diff: "hard", pattern: "At Most K Trick", url: "https://leetcode.com/problems/subarrays-with-k-different-integers/" },
+      { name: "Minimum Window Substring", diff: "hard", pattern: "Variable Window + Need Map", url: "https://leetcode.com/problems/minimum-window-substring/" },
+      { name: "Sliding Window Maximum", diff: "hard", pattern: "Monotonic Deque", url: "https://leetcode.com/problems/sliding-window-maximum/" },
+    ]
+  },
+  {
+    name: "Stack & Monotonic Stack",
+    subtitle: "Matching, parsing, next-greater problems.",
+    desc: "LIFO logic for matching brackets and parsing expressions. Monotonic stacks unlock 'next greater/smaller' patterns — an interview superpower.",
+    patterns: ["Matching", "Next Greater", "Histogram", "Expression Parse", "Min/Max Stack"],
+    questions: [
+      { name: "Valid Parentheses", diff: "easy", pattern: "Matching Stack", url: "https://leetcode.com/problems/valid-parentheses/" },
+      { name: "Min Stack", diff: "medium", pattern: "Auxiliary Stack", url: "https://leetcode.com/problems/min-stack/" },
+      { name: "Implement Stack using Queues", diff: "easy", pattern: "Queue Simulation", url: "https://leetcode.com/problems/implement-stack-using-queues/" },
+      { name: "Implement Queue using Stacks", diff: "easy", pattern: "Two Stacks", url: "https://leetcode.com/problems/implement-queue-using-stacks/" },
+      { name: "Evaluate Reverse Polish Notation", diff: "medium", pattern: "Eval Stack", url: "https://leetcode.com/problems/evaluate-reverse-polish-notation/" },
+      { name: "Generate Parentheses", diff: "medium", pattern: "Backtracking + Stack Validation", url: "https://leetcode.com/problems/generate-parentheses/" },
+      { name: "Daily Temperatures", diff: "medium", pattern: "Monotonic Stack", url: "https://leetcode.com/problems/daily-temperatures/" },
+      { name: "Next Greater Element II", diff: "medium", pattern: "Circular + Monotonic Stack", url: "https://leetcode.com/problems/next-greater-element-ii/" },
+      { name: "Asteroid Collision", diff: "medium", pattern: "Stack Simulation", url: "https://leetcode.com/problems/asteroid-collision/" },
+      { name: "Decode String", diff: "medium", pattern: "Stack of (count, str)", url: "https://leetcode.com/problems/decode-string/" },
+      { name: "Remove K Digits", diff: "medium", pattern: "Monotonic Stack Greedy", url: "https://leetcode.com/problems/remove-k-digits/" },
+      { name: "Car Fleet", diff: "medium", pattern: "Sort + Stack", url: "https://leetcode.com/problems/car-fleet/" },
+      { name: "Basic Calculator II", diff: "medium", pattern: "Stack + Operator Logic", url: "https://leetcode.com/problems/basic-calculator-ii/" },
+      { name: "Largest Rectangle in Histogram", diff: "hard", pattern: "Monotonic Stack", url: "https://leetcode.com/problems/largest-rectangle-in-histogram/" },
+      { name: "Maximal Rectangle", diff: "hard", pattern: "Histogram per Row", url: "https://leetcode.com/problems/maximal-rectangle/" },
+    ]
+  },
+  {
+    name: "Binary Search",
+    subtitle: "Logarithmic search over any monotonic space.",
+    desc: "Not just for sorted arrays — apply to any answer space where 'is X feasible?' is monotonic. The most underused tool in interviews.",
+    patterns: ["Classic", "Find Boundary (lower/upper)", "Rotated Array", "Binary Search on Answer"],
+    questions: [
+      { name: "Binary Search", diff: "easy", pattern: "Classic", url: "https://leetcode.com/problems/binary-search/" },
+      { name: "Search Insert Position", diff: "easy", pattern: "Lower Bound", url: "https://leetcode.com/problems/search-insert-position/" },
+      { name: "First Bad Version", diff: "easy", pattern: "Boundary BS", url: "https://leetcode.com/problems/first-bad-version/" },
+      { name: "Search a 2D Matrix", diff: "medium", pattern: "Flatten Index", url: "https://leetcode.com/problems/search-a-2d-matrix/" },
+      { name: "Find First and Last Position", diff: "medium", pattern: "Lower + Upper Bound", url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" },
+      { name: "Find Peak Element", diff: "medium", pattern: "BS on Slope", url: "https://leetcode.com/problems/find-peak-element/" },
+      { name: "Find Minimum in Rotated Sorted Array", diff: "medium", pattern: "Rotated Array", url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" },
+      { name: "Search in Rotated Sorted Array", diff: "medium", pattern: "Rotated Array", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/" },
+      { name: "Time Based Key-Value Store", diff: "medium", pattern: "BS by Time", url: "https://leetcode.com/problems/time-based-key-value-store/" },
+      { name: "Koko Eating Bananas", diff: "medium", pattern: "BS on Answer", url: "https://leetcode.com/problems/koko-eating-bananas/" },
+      { name: "Capacity to Ship Packages Within D Days", diff: "medium", pattern: "BS on Answer", url: "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/" },
+      { name: "Split Array Largest Sum", diff: "hard", pattern: "BS on Answer", url: "https://leetcode.com/problems/split-array-largest-sum/" },
+      { name: "Median of Two Sorted Arrays", diff: "hard", pattern: "Partition BS", url: "https://leetcode.com/problems/median-of-two-sorted-arrays/" },
+    ]
+  },
+  {
+    name: "Linked List",
+    subtitle: "Pointer manipulation, in-place ops, dummy nodes.",
+    desc: "Master four primitives: reversal, fast/slow pointers, dummy heads, and merging. Almost every LL problem is a combination.",
+    patterns: ["Fast & Slow", "Reverse In-Place", "Dummy Head", "Merge Two Lists", "Cycle Detection"],
+    questions: [
+      { name: "Reverse Linked List", diff: "easy", pattern: "Reverse In-Place", url: "https://leetcode.com/problems/reverse-linked-list/" },
+      { name: "Merge Two Sorted Lists", diff: "easy", pattern: "Dummy Head", url: "https://leetcode.com/problems/merge-two-sorted-lists/" },
+      { name: "Linked List Cycle", diff: "easy", pattern: "Floyd's Algorithm", url: "https://leetcode.com/problems/linked-list-cycle/" },
+      { name: "Linked List Cycle II", diff: "medium", pattern: "Find Cycle Start", url: "https://leetcode.com/problems/linked-list-cycle-ii/" },
+      { name: "Middle of the Linked List", diff: "easy", pattern: "Fast & Slow", url: "https://leetcode.com/problems/middle-of-the-linked-list/" },
+      { name: "Palindrome Linked List", diff: "easy", pattern: "Reverse Half", url: "https://leetcode.com/problems/palindrome-linked-list/" },
+      { name: "Intersection of Two Linked Lists", diff: "easy", pattern: "Length Align / Switch Heads", url: "https://leetcode.com/problems/intersection-of-two-linked-lists/" },
+      { name: "Remove Linked List Elements", diff: "easy", pattern: "Dummy Head", url: "https://leetcode.com/problems/remove-linked-list-elements/" },
+      { name: "Remove Nth Node From End", diff: "medium", pattern: "Two Pointer + Dummy", url: "https://leetcode.com/problems/remove-nth-node-from-end-of-list/" },
+      { name: "Reorder List", diff: "medium", pattern: "Mid + Reverse + Merge", url: "https://leetcode.com/problems/reorder-list/" },
+      { name: "Add Two Numbers", diff: "medium", pattern: "Dummy + Carry", url: "https://leetcode.com/problems/add-two-numbers/" },
+      { name: "Copy List with Random Pointer", diff: "medium", pattern: "Hash Map / Interleave", url: "https://leetcode.com/problems/copy-list-with-random-pointer/" },
+      { name: "Swap Nodes in Pairs", diff: "medium", pattern: "Group Reversal", url: "https://leetcode.com/problems/swap-nodes-in-pairs/" },
+      { name: "Sort List", diff: "medium", pattern: "Merge Sort on LL", url: "https://leetcode.com/problems/sort-list/" },
+      { name: "Rotate List", diff: "medium", pattern: "Find Length + Reconnect", url: "https://leetcode.com/problems/rotate-list/" },
+      { name: "Merge K Sorted Lists", diff: "hard", pattern: "Heap / Divide & Conquer", url: "https://leetcode.com/problems/merge-k-sorted-lists/" },
+      { name: "Reverse Nodes in K-Group", diff: "hard", pattern: "Group Reversal", url: "https://leetcode.com/problems/reverse-nodes-in-k-group/" },
+    ]
+  },
+  {
+    name: "Recursion & Backtracking",
+    subtitle: "Try, recurse, undo. The choose-explore-unchoose pattern.",
+    desc: "Permutations, combinations, partitions, constraint satisfaction. Master the template once, apply it to dozens of problems.",
+    patterns: ["Choose-Explore-Unchoose", "Pruning", "Used Array", "Skip Duplicates", "Grid DFS + Visited"],
+    questions: [
+      { name: "Subsets", diff: "medium", pattern: "Include/Exclude", url: "https://leetcode.com/problems/subsets/" },
+      { name: "Subsets II", diff: "medium", pattern: "Skip Duplicates", url: "https://leetcode.com/problems/subsets-ii/" },
+      { name: "Permutations", diff: "medium", pattern: "Used Array", url: "https://leetcode.com/problems/permutations/" },
+      { name: "Permutations II", diff: "medium", pattern: "Skip Duplicate Used", url: "https://leetcode.com/problems/permutations-ii/" },
+      { name: "Combinations", diff: "medium", pattern: "Index Skip", url: "https://leetcode.com/problems/combinations/" },
+      { name: "Combination Sum", diff: "medium", pattern: "Reuse Allowed", url: "https://leetcode.com/problems/combination-sum/" },
+      { name: "Combination Sum II", diff: "medium", pattern: "No Reuse + Skip Dup", url: "https://leetcode.com/problems/combination-sum-ii/" },
+      { name: "Letter Combinations of a Phone Number", diff: "medium", pattern: "Build String", url: "https://leetcode.com/problems/letter-combinations-of-a-phone-number/" },
+      { name: "Word Search", diff: "medium", pattern: "Grid DFS + Visited", url: "https://leetcode.com/problems/word-search/" },
+      { name: "Palindrome Partitioning", diff: "medium", pattern: "Partition + Check", url: "https://leetcode.com/problems/palindrome-partitioning/" },
+      { name: "Restore IP Addresses", diff: "medium", pattern: "Constrained Partition", url: "https://leetcode.com/problems/restore-ip-addresses/" },
+      { name: "Sudoku Solver", diff: "hard", pattern: "Backtrack + Constraint", url: "https://leetcode.com/problems/sudoku-solver/" },
+      { name: "N-Queens", diff: "hard", pattern: "Pruning + Diagonals", url: "https://leetcode.com/problems/n-queens/" },
+    ]
+  },
+  {
+    name: "Trees (Binary & General)",
+    subtitle: "DFS recursion + BFS level order.",
+    desc: "Almost every tree problem is DFS, BFS, or both. Learn the templates and adapt — return values, accumulators, and recursion patterns.",
+    patterns: ["Recursive DFS", "BFS Level Order", "Bottom-up Return", "Path Tracking"],
+    questions: [
+      { name: "Maximum Depth of Binary Tree", diff: "easy", pattern: "DFS", url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/" },
+      { name: "Invert Binary Tree", diff: "easy", pattern: "DFS Swap", url: "https://leetcode.com/problems/invert-binary-tree/" },
+      { name: "Same Tree", diff: "easy", pattern: "DFS Compare", url: "https://leetcode.com/problems/same-tree/" },
+      { name: "Symmetric Tree", diff: "easy", pattern: "Mirror DFS", url: "https://leetcode.com/problems/symmetric-tree/" },
+      { name: "Subtree of Another Tree", diff: "easy", pattern: "DFS + DFS Compare", url: "https://leetcode.com/problems/subtree-of-another-tree/" },
+      { name: "Diameter of Binary Tree", diff: "easy", pattern: "DFS Bottom-up", url: "https://leetcode.com/problems/diameter-of-binary-tree/" },
+      { name: "Balanced Binary Tree", diff: "easy", pattern: "DFS with Height Check", url: "https://leetcode.com/problems/balanced-binary-tree/" },
+      { name: "Path Sum", diff: "easy", pattern: "DFS + Accumulator", url: "https://leetcode.com/problems/path-sum/" },
+      { name: "Binary Tree Level Order Traversal", diff: "medium", pattern: "BFS", url: "https://leetcode.com/problems/binary-tree-level-order-traversal/" },
+      { name: "Binary Tree Zigzag Level Order Traversal", diff: "medium", pattern: "BFS + Direction Toggle", url: "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/" },
+      { name: "Binary Tree Right Side View", diff: "medium", pattern: "BFS / DFS", url: "https://leetcode.com/problems/binary-tree-right-side-view/" },
+      { name: "Count Good Nodes in Binary Tree", diff: "medium", pattern: "DFS + Path Max", url: "https://leetcode.com/problems/count-good-nodes-in-binary-tree/" },
+      { name: "Lowest Common Ancestor of Binary Tree", diff: "medium", pattern: "DFS Recursion", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" },
+      { name: "Construct Tree from Preorder & Inorder", diff: "medium", pattern: "Recursion + Hash", url: "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" },
+      { name: "Path Sum II", diff: "medium", pattern: "DFS + Path List", url: "https://leetcode.com/problems/path-sum-ii/" },
+      { name: "Flatten Binary Tree to Linked List", diff: "medium", pattern: "Reverse Postorder", url: "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/" },
+      { name: "Populating Next Right Pointers in Each Node", diff: "medium", pattern: "BFS / Pointers", url: "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/" },
+      { name: "Binary Tree Maximum Path Sum", diff: "hard", pattern: "DFS + Global Max", url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/" },
+      { name: "Serialize and Deserialize Binary Tree", diff: "hard", pattern: "DFS / BFS Encoding", url: "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" },
+      { name: "Vertical Order Traversal", diff: "hard", pattern: "BFS + Sort", url: "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/" },
+    ]
+  },
+  {
+    name: "Binary Search Tree",
+    subtitle: "Inorder gives you sorted order.",
+    desc: "BSTs reward you for using the structure. Inorder traversal yields sorted output — many problems collapse to that one observation.",
+    patterns: ["BST Property (left < root < right)", "Inorder Traversal", "Range Validation", "Iterative w/ Stack"],
+    questions: [
+      { name: "Search in a Binary Search Tree", diff: "easy", pattern: "BST Property", url: "https://leetcode.com/problems/search-in-a-binary-search-tree/" },
+      { name: "Insert into a Binary Search Tree", diff: "medium", pattern: "BST Insertion", url: "https://leetcode.com/problems/insert-into-a-binary-search-tree/" },
+      { name: "Delete Node in a BST", diff: "medium", pattern: "Successor / Predecessor", url: "https://leetcode.com/problems/delete-node-in-a-bst/" },
+      { name: "Lowest Common Ancestor of BST", diff: "medium", pattern: "BST Property", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" },
+      { name: "Validate Binary Search Tree", diff: "medium", pattern: "Range / Inorder", url: "https://leetcode.com/problems/validate-binary-search-tree/" },
+      { name: "Kth Smallest Element in a BST", diff: "medium", pattern: "Inorder", url: "https://leetcode.com/problems/kth-smallest-element-in-a-bst/" },
+      { name: "Convert Sorted Array to BST", diff: "easy", pattern: "Recursive Mid", url: "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/" },
+      { name: "Recover Binary Search Tree", diff: "medium", pattern: "Inorder + Swap Detection", url: "https://leetcode.com/problems/recover-binary-search-tree/" },
+      { name: "Binary Search Tree Iterator", diff: "medium", pattern: "Iterative Inorder", url: "https://leetcode.com/problems/binary-search-tree-iterator/" },
+    ]
+  },
+  {
+    name: "Heap / Priority Queue",
+    subtitle: "Top-K, streaming median, K-way merge.",
+    desc: "When you need the smallest/largest dynamically — heap. Two heaps for medians, K-size heaps for top-K, lazy deletion for streams.",
+    patterns: ["Min/Max Heap", "Top-K (Size-K Heap)", "Two Heaps", "K-way Merge"],
+    questions: [
+      { name: "Kth Largest Element in a Stream", diff: "easy", pattern: "Min Heap of Size K", url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/" },
+      { name: "Last Stone Weight", diff: "easy", pattern: "Max Heap", url: "https://leetcode.com/problems/last-stone-weight/" },
+      { name: "K Closest Points to Origin", diff: "medium", pattern: "Max Heap of K / Quickselect", url: "https://leetcode.com/problems/k-closest-points-to-origin/" },
+      { name: "Kth Largest Element in an Array", diff: "medium", pattern: "Heap / Quickselect", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/" },
+      { name: "Task Scheduler", diff: "medium", pattern: "Max Heap + Cooldown", url: "https://leetcode.com/problems/task-scheduler/" },
+      { name: "Reorganize String", diff: "medium", pattern: "Max Heap by Freq", url: "https://leetcode.com/problems/reorganize-string/" },
+      { name: "Top K Frequent Words", diff: "medium", pattern: "Heap + Custom Comparator", url: "https://leetcode.com/problems/top-k-frequent-words/" },
+      { name: "Design Twitter", diff: "medium", pattern: "Heap + Hash", url: "https://leetcode.com/problems/design-twitter/" },
+      { name: "Find K Pairs with Smallest Sums", diff: "medium", pattern: "K-way Heap", url: "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/" },
+      { name: "IPO", diff: "hard", pattern: "Two Heaps Greedy", url: "https://leetcode.com/problems/ipo/" },
+      { name: "Find Median from Data Stream", diff: "hard", pattern: "Two Heaps", url: "https://leetcode.com/problems/find-median-from-data-stream/" },
+      { name: "Sliding Window Median", diff: "hard", pattern: "Two Heaps + Lazy Delete", url: "https://leetcode.com/problems/sliding-window-median/" },
+    ]
+  },
+  {
+    name: "Tries",
+    subtitle: "Tree of characters. Prefix matching.",
+    desc: "The right data structure for autocomplete, dictionary lookup, and word puzzles. Build it once — variations follow naturally.",
+    patterns: ["Insert / Search / StartsWith", "DFS over Trie", "Trie + Backtracking"],
+    questions: [
+      { name: "Implement Trie (Prefix Tree)", diff: "medium", pattern: "Trie Build", url: "https://leetcode.com/problems/implement-trie-prefix-tree/" },
+      { name: "Design Add and Search Words Data Structure", diff: "medium", pattern: "Trie + DFS Wildcard", url: "https://leetcode.com/problems/design-add-and-search-words-data-structure/" },
+      { name: "Replace Words", diff: "medium", pattern: "Trie Prefix Match", url: "https://leetcode.com/problems/replace-words/" },
+      { name: "Longest Word in Dictionary", diff: "medium", pattern: "Trie + DFS", url: "https://leetcode.com/problems/longest-word-in-dictionary/" },
+      { name: "Word Search II", diff: "hard", pattern: "Trie + Grid Backtracking", url: "https://leetcode.com/problems/word-search-ii/" },
+      { name: "Maximum XOR of Two Numbers in an Array", diff: "medium", pattern: "Bitwise Trie", url: "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/" },
+    ]
+  },
+  {
+    name: "Graphs",
+    subtitle: "Nodes and edges, grids, implicit states.",
+    desc: "Whether the input is a grid, an adjacency list, or implicit states, the same DFS/BFS templates carry you. Topological sort is essential.",
+    patterns: ["DFS / BFS", "Grid Traversal", "Topological Sort", "Cycle Detection", "Multi-source BFS"],
+    questions: [
+      { name: "Number of Islands", diff: "medium", pattern: "Grid DFS / BFS", url: "https://leetcode.com/problems/number-of-islands/" },
+      { name: "Max Area of Island", diff: "medium", pattern: "Grid DFS", url: "https://leetcode.com/problems/max-area-of-island/" },
+      { name: "Number of Provinces", diff: "medium", pattern: "Adj List DFS / Union Find", url: "https://leetcode.com/problems/number-of-provinces/" },
+      { name: "Clone Graph", diff: "medium", pattern: "DFS + Hash Map", url: "https://leetcode.com/problems/clone-graph/" },
+      { name: "Walls and Gates", diff: "medium", pattern: "Multi-source BFS", url: "https://leetcode.com/problems/walls-and-gates/" },
+      { name: "Rotting Oranges", diff: "medium", pattern: "Multi-source BFS", url: "https://leetcode.com/problems/rotting-oranges/" },
+      { name: "Pacific Atlantic Water Flow", diff: "medium", pattern: "Reverse DFS from Edges", url: "https://leetcode.com/problems/pacific-atlantic-water-flow/" },
+      { name: "Surrounded Regions", diff: "medium", pattern: "Border DFS", url: "https://leetcode.com/problems/surrounded-regions/" },
+      { name: "Course Schedule", diff: "medium", pattern: "Cycle Detection / Topo", url: "https://leetcode.com/problems/course-schedule/" },
+      { name: "Course Schedule II", diff: "medium", pattern: "Topological Sort", url: "https://leetcode.com/problems/course-schedule-ii/" },
+      { name: "Is Graph Bipartite?", diff: "medium", pattern: "BFS 2-Coloring", url: "https://leetcode.com/problems/is-graph-bipartite/" },
+      { name: "Keys and Rooms", diff: "medium", pattern: "DFS / BFS Reachability", url: "https://leetcode.com/problems/keys-and-rooms/" },
+      { name: "01 Matrix", diff: "medium", pattern: "Multi-source BFS", url: "https://leetcode.com/problems/01-matrix/" },
+      { name: "Word Ladder", diff: "hard", pattern: "BFS Shortest Path", url: "https://leetcode.com/problems/word-ladder/" },
+      { name: "Shortest Bridge", diff: "medium", pattern: "DFS + BFS", url: "https://leetcode.com/problems/shortest-bridge/" },
+      { name: "Snakes and Ladders", diff: "medium", pattern: "BFS on Implicit Graph", url: "https://leetcode.com/problems/snakes-and-ladders/" },
+    ]
+  },
+  {
+    name: "Union-Find (DSU)",
+    subtitle: "Connectivity, components, redundancy.",
+    desc: "When edges arrive dynamically, or you need O(α(n)) connectivity queries, reach for Disjoint Set Union with path compression.",
+    patterns: ["Union by Rank", "Path Compression", "Cycle Detection", "Component Counting"],
+    questions: [
+      { name: "Number of Connected Components in Undirected Graph", diff: "medium", pattern: "Union Find", url: "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/" },
+      { name: "Graph Valid Tree", diff: "medium", pattern: "Union Find + Edge Count", url: "https://leetcode.com/problems/graph-valid-tree/" },
+      { name: "Redundant Connection", diff: "medium", pattern: "Union Find Cycle", url: "https://leetcode.com/problems/redundant-connection/" },
+      { name: "Accounts Merge", diff: "medium", pattern: "Union Find on Emails", url: "https://leetcode.com/problems/accounts-merge/" },
+      { name: "Most Stones Removed with Same Row or Column", diff: "medium", pattern: "Union Find by Coord", url: "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/" },
+      { name: "Satisfiability of Equality Equations", diff: "medium", pattern: "Union Find Constraints", url: "https://leetcode.com/problems/satisfiability-of-equality-equations/" },
+      { name: "Number of Operations to Make Network Connected", diff: "medium", pattern: "Union Find + Edge Count", url: "https://leetcode.com/problems/number-of-operations-to-make-network-connected/" },
+    ]
+  },
+  {
+    name: "Advanced Graphs",
+    subtitle: "Weighted shortest paths, MST, Eulerian.",
+    desc: "Dijkstra, Bellman-Ford, Prim's, Kruskal's. The heavy artillery for weighted graphs and shortest path problems.",
+    patterns: ["Dijkstra (Heap)", "Bellman-Ford", "Prim's / Kruskal's MST", "Floyd-Warshall", "Topological + Relax"],
+    questions: [
+      { name: "Network Delay Time", diff: "medium", pattern: "Dijkstra", url: "https://leetcode.com/problems/network-delay-time/" },
+      { name: "Min Cost to Connect All Points", diff: "medium", pattern: "Prim's MST", url: "https://leetcode.com/problems/min-cost-to-connect-all-points/" },
+      { name: "Cheapest Flights Within K Stops", diff: "medium", pattern: "Bellman-Ford / Modified BFS", url: "https://leetcode.com/problems/cheapest-flights-within-k-stops/" },
+      { name: "Path with Maximum Probability", diff: "medium", pattern: "Modified Dijkstra", url: "https://leetcode.com/problems/path-with-maximum-probability/" },
+      { name: "Path with Minimum Effort", diff: "medium", pattern: "Dijkstra Variant", url: "https://leetcode.com/problems/path-with-minimum-effort/" },
+      { name: "Find the City With the Smallest Number of Neighbors", diff: "medium", pattern: "Floyd-Warshall", url: "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" },
+      { name: "Swim in Rising Water", diff: "hard", pattern: "Dijkstra / BS + DFS", url: "https://leetcode.com/problems/swim-in-rising-water/" },
+      { name: "Alien Dictionary", diff: "hard", pattern: "Topological Sort", url: "https://leetcode.com/problems/alien-dictionary/" },
+      { name: "Reconstruct Itinerary", diff: "hard", pattern: "Eulerian Path / DFS", url: "https://leetcode.com/problems/reconstruct-itinerary/" },
+    ]
+  },
+  {
+    name: "1-D Dynamic Programming",
+    subtitle: "Recurrence on a single dimension.",
+    desc: "Find the recurrence, memoize top-down, then convert to bottom-up. Most 1D DP problems are variations of Fibonacci or take/skip.",
+    patterns: ["Take / Skip", "Fibonacci-like", "Decision at i", "DP on String", "Unbounded Knapsack"],
+    questions: [
+      { name: "Climbing Stairs", diff: "easy", pattern: "Fibonacci", url: "https://leetcode.com/problems/climbing-stairs/" },
+      { name: "Min Cost Climbing Stairs", diff: "easy", pattern: "Bottom-up DP", url: "https://leetcode.com/problems/min-cost-climbing-stairs/" },
+      { name: "House Robber", diff: "medium", pattern: "Take / Skip", url: "https://leetcode.com/problems/house-robber/" },
+      { name: "House Robber II", diff: "medium", pattern: "Circular DP", url: "https://leetcode.com/problems/house-robber-ii/" },
+      { name: "Decode Ways", diff: "medium", pattern: "DP on String", url: "https://leetcode.com/problems/decode-ways/" },
+      { name: "Coin Change", diff: "medium", pattern: "Unbounded Knapsack", url: "https://leetcode.com/problems/coin-change/" },
+      { name: "Maximum Product Subarray", diff: "medium", pattern: "Track Min & Max", url: "https://leetcode.com/problems/maximum-product-subarray/" },
+      { name: "Word Break", diff: "medium", pattern: "DP on String + Set", url: "https://leetcode.com/problems/word-break/" },
+      { name: "Longest Increasing Subsequence", diff: "medium", pattern: "DP / Patience Sort", url: "https://leetcode.com/problems/longest-increasing-subsequence/" },
+      { name: "Partition Equal Subset Sum", diff: "medium", pattern: "0/1 Knapsack", url: "https://leetcode.com/problems/partition-equal-subset-sum/" },
+      { name: "Perfect Squares", diff: "medium", pattern: "Unbounded Knapsack", url: "https://leetcode.com/problems/perfect-squares/" },
+      { name: "Wiggle Subsequence", diff: "medium", pattern: "State DP", url: "https://leetcode.com/problems/wiggle-subsequence/" },
+      { name: "Number of Longest Increasing Subsequence", diff: "medium", pattern: "LIS + Count", url: "https://leetcode.com/problems/number-of-longest-increasing-subsequence/" },
+    ]
+  },
+  {
+    name: "2-D Dynamic Programming",
+    subtitle: "Grids, two strings, intervals.",
+    desc: "Higher complexity, same idea: define the state, write the recurrence, fill the table. Many can be optimized to O(n) space.",
+    patterns: ["Grid Path", "Two-String DP", "Interval DP", "0/1 Knapsack", "State Machine"],
+    questions: [
+      { name: "Unique Paths", diff: "medium", pattern: "Grid Path DP", url: "https://leetcode.com/problems/unique-paths/" },
+      { name: "Unique Paths II", diff: "medium", pattern: "Grid + Obstacles", url: "https://leetcode.com/problems/unique-paths-ii/" },
+      { name: "Minimum Path Sum", diff: "medium", pattern: "Grid Path DP", url: "https://leetcode.com/problems/minimum-path-sum/" },
+      { name: "Longest Common Subsequence", diff: "medium", pattern: "Two-String DP", url: "https://leetcode.com/problems/longest-common-subsequence/" },
+      { name: "Edit Distance", diff: "medium", pattern: "Two-String DP", url: "https://leetcode.com/problems/edit-distance/" },
+      { name: "Best Time to Buy and Sell Stock with Cooldown", diff: "medium", pattern: "State Machine DP", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/" },
+      { name: "Best Time to Buy and Sell Stock IV", diff: "hard", pattern: "K-Transaction State DP", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/" },
+      { name: "Coin Change II", diff: "medium", pattern: "Unbounded Knapsack Count", url: "https://leetcode.com/problems/coin-change-ii/" },
+      { name: "Target Sum", diff: "medium", pattern: "0/1 Knapsack", url: "https://leetcode.com/problems/target-sum/" },
+      { name: "Interleaving String", diff: "medium", pattern: "Two-String DP", url: "https://leetcode.com/problems/interleaving-string/" },
+      { name: "Longest Increasing Path in a Matrix", diff: "hard", pattern: "DFS + Memo", url: "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" },
+      { name: "Distinct Subsequences", diff: "hard", pattern: "Two-String DP", url: "https://leetcode.com/problems/distinct-subsequences/" },
+      { name: "Burst Balloons", diff: "hard", pattern: "Interval DP", url: "https://leetcode.com/problems/burst-balloons/" },
+      { name: "Regular Expression Matching", diff: "hard", pattern: "Two-String DP", url: "https://leetcode.com/problems/regular-expression-matching/" },
+      { name: "Wildcard Matching", diff: "hard", pattern: "Two-String DP", url: "https://leetcode.com/problems/wildcard-matching/" },
+    ]
+  },
+  {
+    name: "Greedy",
+    subtitle: "Locally optimal → globally optimal.",
+    desc: "Make the best choice at each step. Works when the problem has the greedy-choice property — proving it is the hard part.",
+    patterns: ["Sort First", "Interval Scheduling", "Reachability", "Exchange Argument"],
+    questions: [
+      { name: "Jump Game", diff: "medium", pattern: "Reachability", url: "https://leetcode.com/problems/jump-game/" },
+      { name: "Jump Game II", diff: "medium", pattern: "BFS-like Greedy", url: "https://leetcode.com/problems/jump-game-ii/" },
+      { name: "Gas Station", diff: "medium", pattern: "Total + Reset", url: "https://leetcode.com/problems/gas-station/" },
+      { name: "Hand of Straights", diff: "medium", pattern: "Sort + Map", url: "https://leetcode.com/problems/hand-of-straights/" },
+      { name: "Merge Triplets to Form Target Triplet", diff: "medium", pattern: "Filter + Take Max", url: "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/" },
+      { name: "Partition Labels", diff: "medium", pattern: "Last Index", url: "https://leetcode.com/problems/partition-labels/" },
+      { name: "Valid Parenthesis String", diff: "medium", pattern: "Range Tracking", url: "https://leetcode.com/problems/valid-parenthesis-string/" },
+      { name: "Candy", diff: "hard", pattern: "Two-Pass Greedy", url: "https://leetcode.com/problems/candy/" },
+      { name: "Minimum Number of Arrows to Burst Balloons", diff: "medium", pattern: "Sort by End", url: "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/" },
+      { name: "Lemonade Change", diff: "easy", pattern: "Greedy Counting", url: "https://leetcode.com/problems/lemonade-change/" },
+    ]
+  },
+  {
+    name: "Intervals",
+    subtitle: "Sort by start (or end). The rest follows.",
+    desc: "Most interval problems collapse after sorting. Look for overlap, merging, room scheduling, and free-slot patterns.",
+    patterns: ["Sort by Start", "Sort by End", "Sweep Line", "Heap of Ends"],
+    questions: [
+      { name: "Insert Interval", diff: "medium", pattern: "Three-pass Merge", url: "https://leetcode.com/problems/insert-interval/" },
+      { name: "Merge Intervals", diff: "medium", pattern: "Sort + Merge", url: "https://leetcode.com/problems/merge-intervals/" },
+      { name: "Non-overlapping Intervals", diff: "medium", pattern: "Sort by End Greedy", url: "https://leetcode.com/problems/non-overlapping-intervals/" },
+      { name: "Meeting Rooms", diff: "easy", pattern: "Sort + Compare", url: "https://leetcode.com/problems/meeting-rooms/" },
+      { name: "Meeting Rooms II", diff: "medium", pattern: "Min Heap / Sweep", url: "https://leetcode.com/problems/meeting-rooms-ii/" },
+      { name: "Interval List Intersections", diff: "medium", pattern: "Two Pointer Intervals", url: "https://leetcode.com/problems/interval-list-intersections/" },
+      { name: "Employee Free Time", diff: "hard", pattern: "Heap / Merge", url: "https://leetcode.com/problems/employee-free-time/" },
+      { name: "Minimum Interval to Include Each Query", diff: "hard", pattern: "Heap + Sort", url: "https://leetcode.com/problems/minimum-interval-to-include-each-query/" },
+    ]
+  },
+  {
+    name: "Matrix",
+    subtitle: "Grids deserve their own toolbox.",
+    desc: "In-place rotations, spiral traversals, and clever marker tricks. Often interview-tested for indexing precision.",
+    patterns: ["Transpose + Reverse", "Boundary Walk", "First Row/Col as Marker", "Multi-source BFS"],
+    questions: [
+      { name: "Rotate Image", diff: "medium", pattern: "Transpose + Reverse", url: "https://leetcode.com/problems/rotate-image/" },
+      { name: "Spiral Matrix", diff: "medium", pattern: "Boundary Walk", url: "https://leetcode.com/problems/spiral-matrix/" },
+      { name: "Spiral Matrix II", diff: "medium", pattern: "Boundary Walk Fill", url: "https://leetcode.com/problems/spiral-matrix-ii/" },
+      { name: "Set Matrix Zeroes", diff: "medium", pattern: "First Row/Col as Marker", url: "https://leetcode.com/problems/set-matrix-zeroes/" },
+      { name: "Game of Life", diff: "medium", pattern: "In-place State Encoding", url: "https://leetcode.com/problems/game-of-life/" },
+      { name: "Diagonal Traverse", diff: "medium", pattern: "Direction Toggle", url: "https://leetcode.com/problems/diagonal-traverse/" },
+      { name: "Search a 2D Matrix II", diff: "medium", pattern: "Staircase Search", url: "https://leetcode.com/problems/search-a-2d-matrix-ii/" },
+      { name: "Range Sum Query 2D — Immutable", diff: "medium", pattern: "2D Prefix Sum", url: "https://leetcode.com/problems/range-sum-query-2d-immutable/" },
+    ]
+  },
+  {
+    name: "Math & Geometry",
+    subtitle: "Number tricks, modular arithmetic, geometry.",
+    desc: "Pure logic and arithmetic. Often deceptively simple — the difficulty is the manipulation, not the data structure.",
+    patterns: ["Modular Arithmetic", "Fast Exponentiation", "Cycle Detection", "Coordinate Geometry"],
+    questions: [
+      { name: "Happy Number", diff: "easy", pattern: "Floyd's Cycle", url: "https://leetcode.com/problems/happy-number/" },
+      { name: "Plus One", diff: "easy", pattern: "Carry", url: "https://leetcode.com/problems/plus-one/" },
+      { name: "Excel Sheet Column Title", diff: "easy", pattern: "Base-26 Conversion", url: "https://leetcode.com/problems/excel-sheet-column-title/" },
+      { name: "Pow(x, n)", diff: "medium", pattern: "Fast Exponentiation", url: "https://leetcode.com/problems/powx-n/" },
+      { name: "Sqrt(x)", diff: "easy", pattern: "Binary Search / Newton", url: "https://leetcode.com/problems/sqrtx/" },
+      { name: "Count Primes", diff: "medium", pattern: "Sieve of Eratosthenes", url: "https://leetcode.com/problems/count-primes/" },
+      { name: "Reverse Integer", diff: "medium", pattern: "Overflow Handling", url: "https://leetcode.com/problems/reverse-integer/" },
+      { name: "Detect Squares", diff: "medium", pattern: "Hash Map + Geometry", url: "https://leetcode.com/problems/detect-squares/" },
+      { name: "Max Points on a Line", diff: "hard", pattern: "Slope Hash", url: "https://leetcode.com/problems/max-points-on-a-line/" },
+    ]
+  },
+  {
+    name: "Bit Manipulation",
+    subtitle: "XOR, AND, OR, shifts. The thrifty toolkit.",
+    desc: "Often the difference between O(n) time/space and O(1) space. XOR tricks alone solve a surprising number of problems.",
+    patterns: ["XOR Tricks", "Mask & Shift", "Brian Kernighan's", "Bit DP"],
+    questions: [
+      { name: "Single Number", diff: "easy", pattern: "XOR", url: "https://leetcode.com/problems/single-number/" },
+      { name: "Number of 1 Bits", diff: "easy", pattern: "Brian Kernighan's", url: "https://leetcode.com/problems/number-of-1-bits/" },
+      { name: "Counting Bits", diff: "easy", pattern: "DP + Bit", url: "https://leetcode.com/problems/counting-bits/" },
+      { name: "Reverse Bits", diff: "easy", pattern: "Shift + Build", url: "https://leetcode.com/problems/reverse-bits/" },
+      { name: "Missing Number", diff: "easy", pattern: "XOR / Sum", url: "https://leetcode.com/problems/missing-number/" },
+      { name: "Single Number II", diff: "medium", pattern: "Bit Counting", url: "https://leetcode.com/problems/single-number-ii/" },
+      { name: "Single Number III", diff: "medium", pattern: "XOR + Diff Bit", url: "https://leetcode.com/problems/single-number-iii/" },
+      { name: "Sum of Two Integers", diff: "medium", pattern: "Bit Add", url: "https://leetcode.com/problems/sum-of-two-integers/" },
+      { name: "Bitwise AND of Numbers Range", diff: "medium", pattern: "Common Prefix", url: "https://leetcode.com/problems/bitwise-and-of-numbers-range/" },
+    ]
+  },
+  {
+    name: "Design Problems",
+    subtitle: "Build a class that supports operations efficiently.",
+    desc: "Combining data structures into composite designs. LRU, LFU, calendars, hit counters — frequent interview territory.",
+    patterns: ["Hash + Doubly LL", "Hash + Heap", "Bucket / Frequency Map", "Stack-based Design"],
+    questions: [
+      { name: "LRU Cache", diff: "medium", pattern: "Hash + Doubly LL", url: "https://leetcode.com/problems/lru-cache/" },
+      { name: "LFU Cache", diff: "hard", pattern: "Hash + Freq Doubly LL", url: "https://leetcode.com/problems/lfu-cache/" },
+      { name: "Insert Delete GetRandom O(1)", diff: "medium", pattern: "Hash + Array Swap", url: "https://leetcode.com/problems/insert-delete-getrandom-o1/" },
+      { name: "Design Hit Counter", diff: "medium", pattern: "Sliding Window Buckets", url: "https://leetcode.com/problems/design-hit-counter/" },
+      { name: "Logger Rate Limiter", diff: "easy", pattern: "Hash Map", url: "https://leetcode.com/problems/logger-rate-limiter/" },
+      { name: "Design Browser History", diff: "medium", pattern: "Two Stacks / Array", url: "https://leetcode.com/problems/design-browser-history/" },
+      { name: "Design Underground System", diff: "medium", pattern: "Two Hash Maps", url: "https://leetcode.com/problems/design-underground-system/" },
+      { name: "Tic Tac Toe", diff: "medium", pattern: "Counter Arrays", url: "https://leetcode.com/problems/design-tic-tac-toe/" },
+      { name: "Snake Game", diff: "medium", pattern: "Deque + Set", url: "https://leetcode.com/problems/design-snake-game/" },
+    ]
+  },
+];
+
+// ============================================================
+// RENDER LOGIC
+// ============================================================
+const STORAGE_KEY = 'dsa-sheet-progress-v2';
+const OPEN_KEY = 'dsa-sheet-open-v2';
+let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let openTopics = new Set(JSON.parse(localStorage.getItem(OPEN_KEY) || '[]'));
+let currentFilter = 'all';
+let searchTerm = '';
+
+function qid(t, q) { return `${t}-${q}`; }
+
+function renderTopics() {
+  const container = document.getElementById('topics-container');
+  container.innerHTML = TOPICS.map((topic, ti) => {
+    const num = String(ti + 1).padStart(2, '0');
+    const isOpen = openTopics.has(ti);
+    const questionsHTML = topic.questions.map((q, qi) => {
+      const id = qid(ti, qi);
+      const checked = progress[id] ? 'checked' : '';
+      const doneClass = progress[id] ? 'done' : '';
+      return `
+        <div class="question ${doneClass}" data-id="${id}" data-diff="${q.diff}" data-search="${(q.name + ' ' + q.pattern + ' ' + topic.name).toLowerCase()}">
+          <div class="checkbox ${checked}" data-id="${id}" role="checkbox" aria-checked="${!!progress[id]}" tabindex="0"></div>
+          <div class="q-title-block">
+            <div class="q-title">${q.name}</div>
+            <div class="q-pattern">${q.pattern}</div>
+          </div>
+          <div class="q-difficulty ${q.diff}">${q.diff}</div>
+          <a class="q-link" href="${q.url}" target="_blank" rel="noopener" onclick="event.stopPropagation();">solve →</a>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="topic-card ${isOpen ? 'open' : ''}" data-topic-idx="${ti}" style="animation-delay:${ti * 0.03}s">
+        <div class="topic-header" data-topic-idx="${ti}">
+          <div class="topic-num">${num}</div>
+          <div class="topic-title-block">
+            <div class="topic-title">${topic.name}</div>
+            <div class="topic-subtitle">${topic.subtitle}</div>
+          </div>
+          <div class="topic-progress-block">
+            <div class="topic-progress-text" id="tp-${ti}">0<span class="dim"> / ${topic.questions.length}</span></div>
+            <div class="topic-mini-bar"><div class="topic-mini-fill" id="tmf-${ti}" style="width:0%;"></div></div>
+          </div>
+          <div class="topic-toggle">▾</div>
+        </div>
+        <div class="topic-body">
+          <div class="topic-body-inner">
+            <div class="topic-desc">${topic.desc}</div>
+            <div class="patterns-callout">
+              <strong>Key Patterns</strong>
+              ${topic.patterns.map(p => `<code>${p}</code>`).join(' ')}
+            </div>
+            <div class="questions">${questionsHTML}</div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+  attachListeners();
+}
+
+function attachListeners() {
+  // Topic header toggle
+  document.querySelectorAll('.topic-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const idx = parseInt(header.dataset.topicIdx, 10);
+      const card = header.closest('.topic-card');
+      card.classList.toggle('open');
+      if (openTopics.has(idx)) openTopics.delete(idx);
+      else openTopics.add(idx);
+      localStorage.setItem(OPEN_KEY, JSON.stringify([...openTopics]));
+    });
+  });
+
+  // Checkbox toggle
+  document.querySelectorAll('.checkbox').forEach(box => {
+    const handler = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = box.dataset.id;
+      progress[id] = !progress[id];
+      if (!progress[id]) delete progress[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      const q = box.closest('.question');
+      box.classList.toggle('checked', !!progress[id]);
+      box.setAttribute('aria-checked', !!progress[id]);
+      q.classList.toggle('done', !!progress[id]);
+      updateStats();
+    };
+    box.addEventListener('click', handler);
+    box.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') handler(e);
+    });
+  });
+
+  // Prevent question row clicks from bubbling to topic header
+  document.querySelectorAll('.question').forEach(q => {
+    q.addEventListener('click', (e) => e.stopPropagation());
+  });
+}
+
+function updateStats() {
+  let total = 0, done = 0;
+  let easyT = 0, easyD = 0, medT = 0, medD = 0, hardT = 0, hardD = 0;
+  TOPICS.forEach((topic, ti) => {
+    let topicDone = 0;
+    topic.questions.forEach((q, qi) => {
+      total++;
+      const isDone = !!progress[qid(ti, qi)];
+      if (isDone) { done++; topicDone++; }
+      if (q.diff === 'easy') { easyT++; if (isDone) easyD++; }
+      if (q.diff === 'medium') { medT++; if (isDone) medD++; }
+      if (q.diff === 'hard') { hardT++; if (isDone) hardD++; }
+    });
+    const tp = document.getElementById(`tp-${ti}`);
+    const tmf = document.getElementById(`tmf-${ti}`);
+    if (tp) tp.innerHTML = `${topicDone}<span class="dim"> / ${topic.questions.length}</span>`;
+    if (tmf) tmf.style.width = `${(topicDone / topic.questions.length) * 100}%`;
+  });
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('solved-count').textContent = done;
+  document.getElementById('easy-total').textContent = easyT;
+  document.getElementById('easy-done').textContent = easyD;
+  document.getElementById('medium-total').textContent = medT;
+  document.getElementById('medium-done').textContent = medD;
+  document.getElementById('hard-total').textContent = hardT;
+  document.getElementById('hard-done').textContent = hardD;
+  document.getElementById('progress-fill').style.width = total ? `${(done / total) * 100}%` : '0%';
+}
+
+function applyFilters() {
+  let totalVisible = 0;
+  document.querySelectorAll('.topic-card').forEach(card => {
+    let visibleCount = 0;
+    card.querySelectorAll('.question').forEach(q => {
+      const diff = q.dataset.diff;
+      const id = q.dataset.id;
+      const isDone = !!progress[id];
+      const search = q.dataset.search;
+      let show = true;
+      if (currentFilter === 'easy' && diff !== 'easy') show = false;
+      if (currentFilter === 'medium' && diff !== 'medium') show = false;
+      if (currentFilter === 'hard' && diff !== 'hard') show = false;
+      if (currentFilter === 'todo' && isDone) show = false;
+      if (currentFilter === 'done' && !isDone) show = false;
+      if (searchTerm && !search.includes(searchTerm)) show = false;
+      q.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+    card.classList.toggle('hidden', visibleCount === 0);
+    if (visibleCount > 0) totalVisible++;
+
+    // Auto-open cards when searching/filtering, restore otherwise
+    const idx = parseInt(card.dataset.topicIdx, 10);
+    if ((searchTerm || currentFilter !== 'all') && visibleCount > 0) {
+      card.classList.add('open');
+    } else if (!searchTerm && currentFilter === 'all') {
+      card.classList.toggle('open', openTopics.has(idx));
+    }
+  });
+  document.getElementById('no-results').style.display = totalVisible === 0 ? 'block' : 'none';
+}
+
+function setupControls() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+  document.getElementById('search').addEventListener('input', (e) => {
+    searchTerm = e.target.value.toLowerCase().trim();
+    applyFilters();
+  });
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('Reset all progress? This cannot be undone.')) {
+      progress = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderTopics();
+      updateStats();
+      applyFilters();
+    }
+  });
+  document.getElementById('expand-all').addEventListener('click', () => {
+    openTopics = new Set(TOPICS.map((_, i) => i));
+    localStorage.setItem(OPEN_KEY, JSON.stringify([...openTopics]));
+    document.querySelectorAll('.topic-card').forEach(c => c.classList.add('open'));
+  });
+  document.getElementById('collapse-all').addEventListener('click', () => {
+    openTopics = new Set();
+    localStorage.setItem(OPEN_KEY, JSON.stringify([]));
+    document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('open'));
+  });
+}
+
+function setupBackToTop() {
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 600);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+function setDateStamp() {
+  const now = new Date();
+  const opts = { year: 'numeric', month: 'short', day: 'numeric' };
+  document.getElementById('date-stamp').textContent = now.toLocaleDateString('en-US', opts).toUpperCase();
+}
+
+// INIT
+renderTopics();
+updateStats();
+setupControls();
+setupBackToTop();
+setDateStamp();
+</script>
+</body>
+</html>
